@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101219">
+<title>Photoshop Studio — обработка фото</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="app">
+<header class="header">
+ <a href="#home" class="brand" data-nav="home"><span class="brandmark">Ps<span>✦</span></span><span class="brandtext"><b>Photoshop Studio</b><small>Ретушь · Дизайн · Фотомонтаж</small></span></a>
+ <button class="contact-icon" data-nav="contact" aria-label="Связаться с мастером" title="Связаться">↗</button>
+</header>
+<main id="main">
+<section class="screen" id="home">
+ <div class="hero">
+  <div class="hero-photo photo after" role="img" aria-label="Демонстрационная редакционная фотография"></div>
+  <div class="hero-content">
+   <h1>Красота<br>в деталях<span>.</span></h1>
+   <p>Профессиональная обработка фотографий с вниманием к каждому пикселю.</p>
+   <button class="primary" data-nav="order">Оформить заказ <span>↗</span></button>
+  </div>
+ </div>
+ <div class="section-head"><h2>Услуги</h2><button class="text-btn" data-nav="order">Все услуги ↗</button></div>
+ <div id="service-list" class="service-grid"></div>
+ <div class="section-head"><h2>До / После</h2><button class="text-btn" data-nav="portfolio">Портфолио ↗</button></div>
+ <div class="comparison-card">
+  <div class="compare" data-compare>
+   <div class="photo after"></div><div class="photo before before-layer"></div>
+   <span class="compare-label left">До</span><span class="compare-label right">После</span>
+   <div class="compare-divider"><span>‹ ›</span></div>
+   <input type="range" min="0" max="100" value="50" aria-label="Сравнить до и после">
+  </div>
+  <div class="comparison-meta"><div><b>Деликатная ретушь</b><small>Демонстрационный пример</small></div><span>Перетяните ↔</span></div>
+ </div>
+ <div class="privacy"><span>◇</span><div><b>Бережно к вашим фото</b><p>Стоимость и сроки согласуем до начала работы. Материалы передаются мастеру в личном чате с ботом.</p></div></div>
+</section>
+<section class="screen" id="portfolio" hidden>
+ <div class="pagehead"><h1>Портфолио<span>.</span></h1><p>Демонстрационные изображения — здесь будут реальные работы студии.</p></div>
+ <div class="filters" id="filters"><button class="active" data-filter="all">Все</button><button data-filter="retouch">Ретушь</button><button data-filter="montage">Фотомонтаж</button><button data-filter="design">Дизайн</button></div>
+ <div class="portfolio-grid">
+  <article class="work comparison-card wide" data-category="retouch">
+   <div class="compare" data-compare><div class="photo after"></div><div class="photo before before-layer"></div><span class="compare-label left">До</span><span class="compare-label right">После</span><div class="compare-divider"><span>‹ ›</span></div><input type="range" min="0" max="100" value="50" aria-label="Сравнить ретушь до и после"></div>
+   <div class="comparison-meta"><div><b>Ретушь портрета</b><small>Демонстрационный пример</small></div><span>↔</span></div>
+  </article>
+  <article class="work" data-category="montage"><div class="photo car" role="img" aria-label="Демонстрация обработки автомобильной фотографии"></div><div class="work-meta"><b>Автофотография</b><small>Цветокоррекция · демо</small></div></article>
+  <article class="work" data-category="design"><div class="photo product" role="img" aria-label="Демонстрация предметной рекламы"></div><div class="work-meta"><b>Рекламный визуал</b><small>Предметный дизайн · демо</small></div></article>
+ </div>
+ <button class="primary full" data-nav="order">Хочу такой результат <span>↗</span></button>
+</section>
+<section class="screen" id="order" hidden>
+ <div class="pagehead"><h1>Новый заказ<span>.</span></h1><p>Расскажите о задаче — мастер оценит стоимость и сроки.</p></div>
+ <form id="order-form">
+  <label for="service">Услуга</label><select required id="service"></select>
+  <label for="description">Что нужно сделать?</label>
+  <textarea id="description" rows="5" required maxlength="1200" placeholder="Например: аккуратно убрать объект, не меняя фон..."></textarea>
+  <div class="field-meta"><span>Опишите желаемый результат</span><span id="char-count">0/1200</span></div>
+  <label for="deadline">Желаемый срок</label><select id="deadline" required><option>Без спешки</option><option>Сегодня</option><option>Завтра</option><option>В течение недели</option><option value="custom">Свой срок</option></select>
+  <input id="custom-deadline" maxlength="160" placeholder="Укажите срок" hidden>
+  <div class="attach"><div class="attach-icon">＋</div><div><b>Фотографии и PSD</b><p>После перехода в Telegram прикрепите до 10 файлов прямо в чат. Так сохранится исходное качество.</p></div></div>
+  <label class="consent"><input type="checkbox" id="consent" required><span>Согласен передать описание заявки и вложения мастеру для оценки.</span></label>
+  <button class="primary full" type="submit">Продолжить в Telegram <span>↗</span></button>
+  <p class="form-note">Оплата не требуется при отправке заявки.</p>
+  <div id="form-status" role="status" hidden></div>
+ </form>
+</section>
+<section class="screen" id="contact" hidden>
+ <div class="pagehead"><h1>Контакты<span>.</span></h1><p>Напишите мастеру, чтобы обсудить задачу.</p></div>
+ <div class="contact-card"><div class="brandmark big">Ps<span>✦</span></div><h2>Photoshop Studio</h2><p>@PhotoshopUslugi_bot</p><a class="primary full" href="https://t.me/PhotoshopUslugi_bot" target="_blank" rel="noopener">Открыть Telegram ↗</a></div>
+ <div class="section-head"><h2>Частые вопросы</h2></div>
+ <details><summary>Как узнать стоимость?</summary><p>Отправьте описание и фотографии. Мастер согласует цену до начала работы.</p></details>
+ <details><summary>Какие форматы принимаются?</summary><p>JPG, PNG, WebP, PSD и другие документы, поддерживаемые Telegram. Для исходного качества отправляйте фото как файл.</p></details>
+ <details><summary>Как я получу результат?</summary><p>Мастер согласует с вами формат и передаст готовую работу через Telegram.</p></details>
+ <details><summary>Как хранятся мои данные?</summary><p>Заявка и файлы передаются мастеру через Telegram. Не отправляйте лишние личные данные. Для удаления заявки свяжитесь с мастером.</p></details>
+ </section>
+</main>
+<nav class="bottom-nav" aria-label="Основное меню">
+ <button data-nav="home" class="active"><span class="nav-icon">⌂</span><span>Главная</span></button>
+ <button data-nav="portfolio"><span class="nav-icon">▧</span><span>Работы</span></button>
+ <button data-nav="order"><span class="nav-icon order-icon">＋</span><span>Заказ</span></button>
+ <button data-nav="contact"><span class="nav-icon">◉</span><span>Контакты</span></button>
+</nav>
+</div>
+<dialog id="handoff">
+ <h2>Продолжить в Telegram</h2><p>Скопируйте заявку, откройте бота и вставьте её в чат. Затем бот предложит прикрепить файлы.</p>
+ <textarea readonly id="handoff-text" rows="5" aria-label="Код заявки"></textarea>
+ <button class="secondary full" id="copy-order">Скопировать заявку</button>
+ <a href="https://t.me/PhotoshopUslugi_bot?start=mini" target="_blank" rel="noopener" class="primary full">Открыть бота ↗</a>
+ <button class="text-btn full" id="close-handoff">Закрыть</button><p id="copy-status" role="status"></p>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,48 @@
+"use strict";
+const services=[
+ {id:"retouch",name:"Ретушь фотографий",icon:"✧",detail:"Кожа, свет и цвет"},
+ {id:"montage",name:"Фотомонтаж",icon:"▧",detail:"Фон и объекты"},
+ {id:"psd",name:"Работа с PSD",icon:"▤",detail:"Слои, маски, макеты"},
+ {id:"design",name:"Графический дизайн",icon:"◈",detail:"Баннеры и визуалы"},
+ {id:"other",name:"Другая задача",icon:"＋",detail:"Индивидуально"}
+];
+const tg=window.Telegram?.WebApp;
+const telegram=Boolean(tg && tg.platform && tg.platform!=="unknown");
+if(telegram){try{tg.ready();tg.expand();tg.setHeaderColor("#101219");tg.setBackgroundColor("#101219");}catch(e){console.warn("Telegram settings unavailable")}}
+const $=id=>document.getElementById(id);
+const select=$("service");
+for(const service of services){
+ const option=document.createElement("option");option.value=service.id;option.textContent=service.name;select.append(option);
+ if(service.id==="other")continue;
+ const button=document.createElement("button");button.className="service-card";button.type="button";
+ const icon=document.createElement("span");icon.className="service-icon";icon.textContent=service.icon;
+ const content=document.createElement("div");const title=document.createElement("b");title.textContent=service.name;
+ const meta=document.createElement("small");meta.textContent=service.detail;content.append(title,document.createElement("br"),meta);button.append(icon,content);
+ button.addEventListener("click",()=>{select.value=service.id;nav("order")});$("service-list").append(button);
+}
+const screens=["home","portfolio","order","contact"];
+function nav(name,updateHash=true){if(!screens.includes(name))name="home";
+ for(const id of screens)$(id).hidden=id!==name;
+ document.querySelectorAll(".bottom-nav button").forEach(b=>{b.classList.toggle("active",b.dataset.nav===name);if(b.dataset.nav===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ if(updateHash && location.hash!=="#"+name){history.replaceState(null,"","#"+name)}
+ window.scrollTo({top:0,behavior:"instant"});
+}
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();nav(b.dataset.nav)}));
+window.addEventListener("hashchange",()=>nav(location.hash.slice(1),false));nav(location.hash.slice(1),false);
+document.querySelectorAll("[data-compare]").forEach(compare=>{const range=compare.querySelector("input");const change=()=>compare.style.setProperty("--split",range.value+"%");range.addEventListener("input",change);change()});
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{const filter=button.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));document.querySelectorAll("[data-category]").forEach(el=>el.hidden=filter!=="all" && el.dataset.category!==filter)}));
+$("description").addEventListener("input",()=>{$("char-count").textContent=$("description").value.length+"/1200"});
+$("deadline").addEventListener("change",()=>{const custom=$("deadline").value==="custom";$("custom-deadline").hidden=!custom;$("custom-deadline").required=custom});
+const handoff=$("handoff");
+function offerCopy(payload){$("handoff-text").value="PS_ORDER:"+JSON.stringify(payload);$("copy-status").textContent="";handoff.showModal()}
+$("order-form").addEventListener("submit",event=>{
+ event.preventDefault();
+ const payload={v:1,kind:select.value,desc:$("description").value.trim(),deadline:($("deadline").value==="custom"?$("custom-deadline").value:$("deadline").value).trim()};
+ if(!payload.desc||!payload.deadline){$("form-status").hidden=false;$("form-status").textContent="Заполните описание и срок.";return}
+ const json=JSON.stringify(payload);
+ if(new TextEncoder().encode(json).length>4096){$("form-status").hidden=false;$("form-status").textContent="Сократите описание заявки.";return}
+ if(telegram && typeof tg.sendData==="function" && !tg.initData){try{tg.sendData(json);return}catch(error){console.warn("Direct handoff unavailable")}}
+ offerCopy(payload);
+});
+$("copy-order").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("handoff-text").value);$("copy-status").textContent="Заявка скопирована. Откройте бота и вставьте её."}catch(e){$("handoff-text").focus();$("handoff-text").select();$("copy-status").textContent="Текст выделен. Скопируйте его вручную."}});
+$("close-handoff").addEventListener("click",()=>handoff.close());
