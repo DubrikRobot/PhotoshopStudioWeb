@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101219">
 <title>Photoshop Studio — обработка фото</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script defer src="app.js?v=3"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <div class="app">
@@ -40,13 +40,19 @@
  <div class="privacy"><span>◇</span><div><b>Бережно к вашим фото</b><p>Стоимость и сроки согласуем до начала работы. Материалы передаются мастеру в личном чате с ботом.</p></div></div>
 </section>
 <section class="screen" id="portfolio" hidden>
- <div class="pagehead"><h1>Портфолио<span>.</span></h1><p>Демонстрационные изображения — здесь будут реальные работы студии.</p></div>
- <div class="filters" id="filters"><button class="active" data-filter="all">Все</button><button data-filter="retouch">Ретушь</button><button data-filter="montage">Фотомонтаж</button><button data-filter="design">Дизайн</button></div>
+ <div class="pagehead"><h1>Портфолио<span>.</span></h1><p>Демонстрационные работы. Нажмите на карточку, чтобы рассмотреть детали.</p></div>
+ <div class="filters" id="filters"><button class="active" data-filter="all">Все</button><button data-filter="retouch">Ретушь</button><button data-filter="montage">Фотомонтаж</button><button data-filter="design">Дизайн</button><button data-filter="documents">Документы</button></div>
  <div class="portfolio-grid">
   <article class="work comparison-card wide" data-category="retouch">
    <div class="compare" data-compare><div class="photo after"></div><div class="photo before before-layer"></div><span class="compare-label left">До</span><span class="compare-label right">После</span><div class="compare-divider"><span>‹ ›</span></div><input type="range" min="0" max="100" value="50" aria-label="Сравнить ретушь до и после"></div>
    <div class="comparison-meta"><div><b>Ретушь портрета</b><small>Демонстрационный пример</small></div><span>↔</span></div>
   </article>
+  <article class="work" data-category="retouch"><div class="photo fresh portrait" role="img" aria-label="Студийный портрет"></div><div class="work-meta"><b>Студийный портрет</b><small>Естественная текстура кожи · демо</small></div></article>
+  <article class="work" data-category="montage"><div class="photo fresh whale" role="img" aria-label="Кит над горами"></div><div class="work-meta"><b>Кит над горами</b><small>Сюрреалистичный монтаж · демо</small></div></article>
+  <article class="work" data-category="design"><div class="photo fresh shoe" role="img" aria-label="Спортивная обувь"></div><div class="work-meta"><b>Спортивная обувь</b><small>Реклама кроссовок · демо</small></div></article>
+  <article class="work" data-category="design"><div class="photo fresh scent" role="img" aria-label="Аромат лайма"></div><div class="work-meta"><b>Аромат лайма</b><small>Предметная композиция · демо</small></div></article>
+  <article class="work" data-category="documents"><div class="photo menu-sample" role="img" aria-label="Меню кофейни"></div><div class="work-meta"><b>Меню кофейни</b><small>Вёрстка PDF · демо</small></div></article>
+  <article class="work" data-category="documents"><div class="photo report-sample" role="img" aria-label="Отчёт о продажах"></div><div class="work-meta"><b>Отчёт о продажах</b><small>Таблица и график в Excel · демо</small></div></article>
   <article class="work" data-category="montage"><div class="photo car" role="img" aria-label="Демонстрация обработки автомобильной фотографии"></div><div class="work-meta"><b>Автофотография</b><small>Цветокоррекция · демо</small></div></article>
   <article class="work" data-category="design"><div class="photo product" role="img" aria-label="Демонстрация предметной рекламы"></div><div class="work-meta"><b>Рекламный визуал</b><small>Предметный дизайн · демо</small></div></article>
  </div>
@@ -90,6 +96,11 @@
  <button data-nav="contact"><span class="nav-icon">◉</span><span>Контакты</span></button>
 </nav>
 </div>
+<dialog id="preview" aria-labelledby="preview-title">
+ <form method="dialog"><button class="secondary" aria-label="Закрыть">✕</button></form>
+ <h2 id="preview-title"></h2><p></p><div class="photo"></div>
+ <button class="primary full" id="preview-order">Заказать похожую работу ↗</button>
+</dialog>
 <dialog id="handoff">
  <h2>Продолжить в Telegram</h2><p>Скопируйте заявку, откройте бота и вставьте её в чат. Затем бот предложит прикрепить файлы.</p>
  <textarea readonly id="handoff-text" rows="5" aria-label="Код заявки"></textarea>

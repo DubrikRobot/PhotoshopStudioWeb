@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="Arial, sans-serif">
+<rect width="720" height="480" fill="#84462e"/>
+<rect x="38" y="32" width="644" height="416" rx="5" fill="#fff1d2"/>
+<g fill="#592913"><text x="85" y="98" font-size="18" letter-spacing="5">КОФЕЙНЯ   /   ЗЕРНО</text>
+<text x="80" y="190" font-family="Georgia, serif" font-size="88">Кофе</text>
+<path d="M85 220H635" stroke="#84462e"/>
+<g font-size="29"><text x="85" y="279">Эспрессо</text><text x="85" y="333">Капучино</text><text x="85" y="387">Флэт уайт</text>
+<g text-anchor="end"><text x="635" y="279">150 ₽</text><text x="635" y="333">240 ₽</text><text x="635" y="387">260 ₽</text></g></g></g>
+<circle cx="552" cy="128" r="79" fill="#df9f65"/><path d="M580 116h32v24h-32" fill="none" stroke="#fff1d2" stroke-width="12"/><circle cx="548" cy="128" r="54" fill="#fff1d2"/><circle cx="548" cy="128" r="44" fill="#592913"/>
+</svg>

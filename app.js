@@ -44,6 +44,26 @@ document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListen
 $("description").addEventListener("input",()=>{$("char-count").textContent=$("description").value.length+"/1200"});
 $("deadline").addEventListener("change",()=>{const custom=$("deadline").value==="custom";$("custom-deadline").hidden=!custom;$("custom-deadline").required=custom});
 const handoff=$("handoff");
+const preview=$("preview");
+for(const card of document.querySelectorAll(".work:not(.wide)")){
+ const open=document.createElement("button");
+ open.className="open-work";
+ open.type="button";
+ open.setAttribute("aria-label","Увеличить: "+card.querySelector("b").textContent);
+ open.addEventListener("click",()=>{
+  $("preview-title").textContent=card.querySelector("b").textContent;
+  preview.querySelector("p").textContent=card.querySelector("small").textContent;
+  preview.querySelector(".photo").replaceWith(card.querySelector(".photo").cloneNode(true));
+  preview.dataset.service=card.dataset.category;
+  preview.showModal();
+ });
+ card.append(open);
+}
+$("preview-order").addEventListener("click",()=>{
+ select.value=preview.dataset.service;
+ preview.close();
+ nav("order");
+});
 function offerCopy(payload){$("handoff-text").value="PS_ORDER:"+JSON.stringify(payload);$("copy-status").textContent="";handoff.showModal()}
 $("order-form").addEventListener("submit",event=>{
  event.preventDefault();

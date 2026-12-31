@@ -50,3 +50,19 @@ form{display:flex;flex-direction:column;gap:10px}form label:not(.consent){font-w
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;width:min(92vw,480px);max-height:86dvh;overflow:auto;padding:22px}dialog::backdrop{background:#000a}dialog h2{line-height:1.2}dialog p{margin:9px 0;color:var(--muted);font-size:13px}dialog textarea{font-size:11px;margin:8px 0}dialog button,dialog a{margin-top:7px}.secondary{background:#2b3547;border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:700}
 @media(max-width:600px){.header{padding:13px 16px}.brandmark{width:41px;height:41px}.brandtext b{font-size:15px}.brandtext small{font-size:10px}main{padding:16px 14px calc(95px + env(safe-area-inset-bottom))}.hero{min-height:322px;align-items:flex-end}.hero-photo{width:100%;height:70%;inset:0 0 auto}.hero:after{background:linear-gradient(0deg,#151d2d 6%,#151d2de6 28%,#151d2d70 49%,transparent 80%)}.hero-content{width:100%;padding:19px}.hero h1{font-size:44px}.hero p{font-size:13px;margin:10px 0 15px;max-width:270px}.hero .primary{width:100%}.section-head{margin:24px 0 12px}.section-head h2{font-size:21px}.service-grid{grid-template-columns:1fr 1fr;gap:9px}.service-card{min-height:115px;padding:13px}.service-card b{font-size:14px}.service-card small{font-size:11px}.compare{aspect-ratio:1.5}.comparison-meta{padding:12px}.pagehead h1{font-size:39px}.portfolio-grid{gap:9px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.filters{flex-wrap:wrap}
+.work{position:relative;min-width:0}
+.work-meta{overflow-wrap:anywhere}
+.photo.fresh{background-image:url("assets/portfolio.png");background-size:201% 201%}
+.whale{background-position:right top}
+.shoe{background-position:left bottom}
+.scent{background-position:right bottom}
+.menu-sample{background-image:url("assets/menu.svg");background-size:cover}
+.report-sample{background-image:url("assets/report.svg");background-size:cover}
+.open-work{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:zoom-in;border-radius:inherit}
+.open-work:hover,.open-work:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#preview{width:min(94vw,812px);padding:16px}
+#preview form{float:right;margin-left:10px}
+#preview form button{margin:0;padding:8px 12px}
+#preview .photo{clear:both;aspect-ratio:1.5;border-radius:12px;margin:12px 0}
