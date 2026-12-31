@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101219">
 <title>Photoshop Studio — обработка фото</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <div class="app">
 <header class="header">
- <a href="#home" class="brand" data-nav="home"><span class="brandmark">Ps<span>✦</span></span><span class="brandtext"><b>Photoshop Studio</b><small>Ретушь · Дизайн · Фотомонтаж</small></span></a>
+ <a href="#home" class="brand" data-nav="home"><span class="brandmark" aria-hidden="true"></span><span class="brandtext"><b>Photoshop Studio</b><small>Ретушь · Дизайн · Документы</small></span></a>
  <button class="contact-icon" data-nav="contact" aria-label="Связаться с мастером" title="Связаться">↗</button>
 </header>
 <main id="main">
@@ -21,7 +21,7 @@
   <div class="hero-photo photo after" role="img" aria-label="Демонстрационная редакционная фотография"></div>
   <div class="hero-content">
    <h1>Красота<br>в деталях<span>.</span></h1>
-   <p>Профессиональная обработка фотографий с вниманием к каждому пикселю.</p>
+   <p>Обработка фотографий, графический дизайн и редактирование документов.</p>
    <button class="primary" data-nav="order">Оформить заказ <span>↗</span></button>
   </div>
  </div>
@@ -61,7 +61,7 @@
   <div class="field-meta"><span>Опишите желаемый результат</span><span id="char-count">0/1200</span></div>
   <label for="deadline">Желаемый срок</label><select id="deadline" required><option>Без спешки</option><option>Сегодня</option><option>Завтра</option><option>В течение недели</option><option value="custom">Свой срок</option></select>
   <input id="custom-deadline" maxlength="160" placeholder="Укажите срок" hidden>
-  <div class="attach"><div class="attach-icon">＋</div><div><b>Фотографии и PSD</b><p>После перехода в Telegram прикрепите до 10 файлов прямо в чат. Так сохранится исходное качество.</p></div></div>
+  <div class="attach"><div class="attach-icon">＋</div><div><b>Документы, фото и PSD</b><p>После перехода в Telegram прикрепите до 10 файлов прямо в чат. Так сохранится исходное качество.</p></div></div>
   <label class="consent"><input type="checkbox" id="consent" required><span>Согласен передать описание заявки и вложения мастеру для оценки.</span></label>
   <button class="primary full" type="submit">Продолжить в Telegram <span>↗</span></button>
   <p class="form-note">Оплата не требуется при отправке заявки.</p>
@@ -71,14 +71,14 @@
 <section class="screen" id="contact" hidden>
  <div class="pagehead"><h1>Контакты<span>.</span></h1><p>Напишите мастеру, чтобы обсудить задачу.</p></div>
  <div class="contact-card">
-  <div class="brandmark big">Ps<span>✦</span></div>
+  <img class="studio-logo" src="assets/logo.jpg" width="1080" height="859" alt="Редактирование документов — PDF, Word, Excel и сканы">
   <h2>Photoshop Studio</h2>
   <a id="contact-telegram" class="primary full" href="https://t.me/dubrikm">Telegram · @dubrikm ↗</a>
   <a class="secondary full" href="mailto:noxe12@mail.ru">Почта · noxe12@mail.ru</a>
  </div>
  <div class="section-head"><h2>Частые вопросы</h2></div>
- <details><summary>Как узнать стоимость?</summary><p>Отправьте описание и фотографии. Мастер согласует цену до начала работы.</p></details>
- <details><summary>Какие форматы принимаются?</summary><p>JPG, PNG, WebP, PSD и другие документы, поддерживаемые Telegram. Для исходного качества отправляйте фото как файл.</p></details>
+ <details><summary>Как узнать стоимость?</summary><p>Отправьте описание задачи и файлы. Мастер согласует цену до начала работы.</p></details>
+ <details><summary>Какие форматы принимаются?</summary><p>PDF, Word, Excel, JPG, PNG, WebP, PSD и другие документы, поддерживаемые Telegram. Для исходного качества отправляйте фото как файл.</p></details>
  <details><summary>Как я получу результат?</summary><p>Мастер согласует с вами формат и передаст готовую работу через Telegram.</p></details>
  <details><summary>Как хранятся мои данные?</summary><p>Заявка и файлы передаются мастеру через Telegram. Не отправляйте лишние личные данные. Для удаления заявки свяжитесь с мастером.</p></details>
  </section>

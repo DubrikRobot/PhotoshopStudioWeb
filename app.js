@@ -4,6 +4,7 @@ const services=[
  {id:"montage",name:"Фотомонтаж",icon:"▧",detail:"Фон и объекты"},
  {id:"psd",name:"Работа с PSD",icon:"▤",detail:"Слои, маски, макеты"},
  {id:"design",name:"Графический дизайн",icon:"◈",detail:"Баннеры и визуалы"},
+ {id:"documents",name:"Редактирование документов",icon:"▧",detail:"Текст, оформление и сканы · PDF, Word, Excel"},
  {id:"other",name:"Другая задача",icon:"＋",detail:"Индивидуально"}
 ];
 const tg=window.Telegram?.WebApp;
@@ -14,7 +15,7 @@ const select=$("service");
 for(const service of services){
  const option=document.createElement("option");option.value=service.id;option.textContent=service.name;select.append(option);
  if(service.id==="other")continue;
- const button=document.createElement("button");button.className="service-card";button.type="button";
+ const button=document.createElement("button");button.className="service-card";button.type="button";button.dataset.service=service.id;
  const icon=document.createElement("span");icon.className="service-icon";icon.textContent=service.icon;
  const content=document.createElement("div");const title=document.createElement("b");title.textContent=service.name;
  const meta=document.createElement("small");meta.textContent=service.detail;content.append(title,document.createElement("br"),meta);button.append(icon,content);
