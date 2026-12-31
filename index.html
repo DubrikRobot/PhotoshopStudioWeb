@@ -3,13 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101219">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="Студия ретуши, фотомонтажа и дизайна. Посмотрите примеры и отправьте задачу мастеру в Telegram.">
+<link rel="preload" href="assets/cover.webp" as="image">
 <title>Photoshop Studio — обработка фото</title>
-<link rel="stylesheet" href="style.css?v=6">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script defer src="app.js?v=5"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="app.js?v=8"></script>
 </head>
 <body>
+<svg class="symbols" aria-hidden="true"><symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><path d="M2 11 22 3l-4 18-7-5-4 3v-6l11-7-9 8 2 2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></symbol>
+<symbol id="i-portfolio" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M15 8h1v1h-1z"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M13 4H4v16h16v-9M10 14l1-4 8-8 3 3-8 8z"/></symbol>
+<symbol id="i-contact" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-13 8l-5 2 1-6a9 9 0 1 1 17-4M8 11h.2m3.7 0h.2m3.7 0h.2"/></symbol>
+<symbol id="i-retouch" viewBox="0 0 24 24"><path d="M10 3c0 6-2 8-8 9 6 1 8 3 8 9 1-6 3-8 9-9-6-1-8-3-9-9ZM19 2v6m-3-3h6M19 17v4m-2-2h4"/></symbol>
+<symbol id="i-montage" viewBox="0 0 24 24"><path d="M3 7h15v14H3zM7 3h14v14M3 18l5-5 3 3 3-2 4 4M13 10h.2"/></symbol>
+<symbol id="i-psd" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-design" viewBox="0 0 24 24"><path d="M2 2l13 4 3 9-3 3-9-3zM2 2l8 8m4 10 6-6 2 2-6 6zM12 11a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></symbol>
+<symbol id="i-documents" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11 12 20a6 6 0 0 1-9-9l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8"/></symbol></svg>
 <div class="app">
 <header class="header">
  <a href="#home" class="brand" data-nav="home">
@@ -18,23 +34,39 @@
    <path fill-rule="evenodd" d="M19 26Q25 25 34 25C47 25 54 31 54 42C54 54 45 60 33 60H29V75H19ZM29 34V51H34C40 51 44 48 44 42S40 34 34 34Z"/>
    <path d="M81 40V49Q76 46 70 46C67 46 65 47 65 49C65 54 83 53 83 65C83 72 77 76 68 76Q61 76 56 73V64Q62 68 69 68C72 68 74 67 74 65C74 60 56 61 56 49C56 42 62 38 71 38Q77 38 81 40Z"/>
   </svg>
-  <span class="brandtext"><b>Photoshop Studio</b><small>Ретушь · Дизайн · Документы</small></span>
+  <span class="brandtext"><b>Photoshop Studio</b></span>
  </a>
- <button class="contact-icon" data-nav="contact" aria-label="Связаться с мастером" title="Связаться">↗</button>
+<nav class="bottom-nav" aria-label="Основное меню">
+ <button data-nav="home" class="active"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Главная</span></button>
+ <button data-nav="portfolio"><svg class="icon" aria-hidden="true"><use href="#i-portfolio"/></svg><span>Работы</span></button>
+ <button data-nav="order"><svg class="icon" aria-hidden="true"><use href="#i-order"/></svg><span>Заказ</span></button>
+ <button data-nav="contact"><svg class="icon" aria-hidden="true"><use href="#i-contact"/></svg><span>Контакты</span></button>
+</nav>
+ <button class="contact-icon" data-nav="contact"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg> Связаться</button>
 </header>
 <main id="main">
 <section class="screen" id="home">
  <div class="hero">
-  <div class="hero-photo photo after" role="img" aria-label="Демонстрационная редакционная фотография"></div>
+  <div class="cover" id="cover" role="img" aria-label="Студийный портрет в синих очках"></div>
   <div class="hero-content">
-   <h1>Красота<br>в деталях<span>.</span></h1>
-   <p>Обработка фотографий, графический дизайн и редактирование документов.</p>
-   <button class="primary" data-nav="order">Оформить заказ <span>↗</span></button>
+   <div class="eyebrow">Студия ретуши и дизайна</div>
+   <h1>Искусство<br><em>в деталях</em></h1>
+   <p>Ретушь фото, фотомонтаж, дизайн и работа с документами. Обсудим задачу в Telegram.</p>
+   <div class="actions">
+    <button class="primary" data-nav="order">Оформить заказ <svg class="icon" aria-hidden="true"><use href="#i-arr"/></svg></button>
+    <button class="secondary" data-nav="portfolio">Смотреть работы</button>
+   </div>
+  </div>
+  <div class="slides">
+   <span id="slide-label" aria-live="polite">01 / 03</span>
+   <button id="prev" aria-label="Предыдущий пример"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+   <button id="next" aria-label="Следующий пример"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
   </div>
  </div>
- <div class="section-head"><h2>Услуги</h2><button class="text-btn" data-nav="order">Все услуги ↗</button></div>
+ <div class="section-head"><h2>Услуги</h2><button class="text-btn" data-nav="contact">Обсудить задачу <svg class="icon" aria-hidden="true"><use href="#i-arr"/></svg></button></div>
  <div id="service-list" class="service-grid"></div>
- <div class="section-head"><h2>До / После</h2><button class="text-btn" data-nav="portfolio">Портфолио ↗</button></div>
+ <div class="section-head"><h2>До и после</h2><button class="text-btn" data-nav="portfolio">Все работы <svg class="icon" aria-hidden="true"><use href="#i-arr"/></svg></button></div>
+ <div class="showcase">
  <div class="comparison-card">
   <div class="compare" data-compare>
    <div class="photo after"></div><div class="photo before before-layer"></div>
@@ -44,7 +76,8 @@
   </div>
   <div class="comparison-meta"><div><b>Деликатная ретушь</b><small>Демонстрационный пример</small></div><span>Перетяните ↔</span></div>
  </div>
- <div class="privacy"><span>◇</span><div><b>Бережно к вашим фото</b><p>Стоимость и сроки согласуем до начала работы. Материалы передаются мастеру в личном чате с ботом.</p></div></div>
+ <div class="privacy"><div class="eyebrow">Пример обработки</div><h2>Естественная ретушь</h2><p>Выравниваем тон, смягчаем тени и сохраняем фактуру кожи. Подвигайте ползунок, чтобы сравнить кадры.</p><button class="secondary" data-nav="order" data-kind="retouch">Заказать ретушь <svg class="icon" aria-hidden="true"><use href="#i-arr"/></svg></button></div>
+ </div>
 </section>
 <section class="screen" id="portfolio" hidden>
  <div class="pagehead"><h1>Портфолио<span>.</span></h1><p>Демонстрационные работы. Нажмите на карточку, чтобы рассмотреть детали.</p></div>
@@ -63,7 +96,7 @@
   <article class="work" data-category="montage"><div class="photo car" role="img" aria-label="Демонстрация обработки автомобильной фотографии"></div><div class="work-meta"><b>Автофотография</b><small>Цветокоррекция · демо</small></div></article>
   <article class="work" data-category="design"><div class="photo product" role="img" aria-label="Демонстрация предметной рекламы"></div><div class="work-meta"><b>Рекламный визуал</b><small>Предметный дизайн · демо</small></div></article>
  </div>
- <button class="primary full" data-nav="order">Хочу такой результат <span>↗</span></button>
+ <button class="primary full" data-nav="order">Обсудить заказ <svg class="icon" aria-hidden="true"><use href="#i-arr"/></svg></button>
 </section>
 <section class="screen" id="order" hidden>
  <div class="pagehead"><h1>Новый заказ<span>.</span></h1><p>Расскажите о задаче — мастер оценит стоимость и сроки.</p></div>
@@ -72,33 +105,28 @@
   <label for="description">Что нужно сделать?</label>
   <textarea id="description" rows="5" required maxlength="1200" placeholder="Например: аккуратно убрать объект, не меняя фон..."></textarea>
   <div class="field-meta"><span>Опишите желаемый результат</span><span id="char-count">0/1200</span></div>
-  <div class="attach"><div class="attach-icon">＋</div><div><b>Документы, фото и PSD</b><p>Описание сразу получит мастер. Фото и документы можно дослать в чат бота в течение 30 минут.</p></div></div>
-  <button class="primary full" type="submit">Отправить мастеру <span>↗</span></button>
+  <div class="attach"><svg class="icon" aria-hidden="true"><use href="#i-clip"/></svg><div><b>Как прикрепить файлы?</b><p>После отправки заявки пришлите фото или документы в чат бота в течение 30 минут.</p></div></div>
+  <button class="primary full" type="submit"><span id="submit-label">Отправить мастеру</span> <svg class="icon" aria-hidden="true"><use href="#i-arr"/></svg></button>
   <p class="form-note">Отправляя заявку, вы передаёте мастеру описание и вложения для оценки.</p>
   <div id="form-status" role="status" hidden></div>
  </form>
 </section>
 <section class="screen" id="contact" hidden>
  <div class="pagehead"><h1>Контакты<span>.</span></h1><p>Напишите мастеру, чтобы обсудить задачу.</p></div>
- <div class="contact-card">
-  <img class="studio-logo" src="assets/logo.jpg" width="1080" height="859" alt="Редактирование документов — PDF, Word, Excel и сканы">
-  <h2>Photoshop Studio</h2>
+ <div class="contact-grid"><div class="contact-card">
+  <img class="studio-logo" src="assets/logo.jpg" loading="lazy" width="1080" height="859" alt="Редактирование документов — PDF, Word, Excel и сканы">
+  <div class="contact-links"><h2>Photoshop Studio</h2>
   <a id="contact-telegram" class="primary full" href="https://t.me/dubrikm">Telegram · @dubrikm ↗</a>
   <a class="secondary full" href="mailto:noxe12@mail.ru">Почта · noxe12@mail.ru</a>
- </div>
- <div class="section-head"><h2>Частые вопросы</h2></div>
+ </div></div>
+ <div class="faq"><div class="section-head"><h2>Частые вопросы</h2></div>
  <details><summary>Как узнать стоимость?</summary><p>Отправьте описание задачи и файлы. Мастер согласует цену до начала работы.</p></details>
  <details><summary>Какие форматы принимаются?</summary><p>PDF, Word, Excel, JPG, PNG, WebP, PSD и другие документы, поддерживаемые Telegram. Для исходного качества отправляйте фото как файл.</p></details>
  <details><summary>Как я получу результат?</summary><p>Мастер согласует с вами формат и передаст готовую работу через Telegram.</p></details>
  <details><summary>Как хранятся мои данные?</summary><p>Заявка и файлы передаются мастеру через Telegram. Не отправляйте лишние личные данные. Для удаления заявки свяжитесь с мастером.</p></details>
- </section>
+ </div></div></section>
 </main>
-<nav class="bottom-nav" aria-label="Основное меню">
- <button data-nav="home" class="active"><span class="nav-icon">⌂</span><span>Главная</span></button>
- <button data-nav="portfolio"><span class="nav-icon">▧</span><span>Работы</span></button>
- <button data-nav="order"><span class="nav-icon order-icon">＋</span><span>Заказ</span></button>
- <button data-nav="contact"><span class="nav-icon">◉</span><span>Контакты</span></button>
-</nav>
+
 </div>
 <dialog id="preview" aria-labelledby="preview-title">
  <form method="dialog"><button class="secondary" aria-label="Закрыть">✕</button></form>
