@@ -7,7 +7,7 @@
 <title>Photoshop Studio — обработка фото</title>
 <link rel="stylesheet" href="style.css?v=6">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="app.js?v=5"></script>
 </head>
 <body>
 <div class="app">
@@ -72,12 +72,9 @@
   <label for="description">Что нужно сделать?</label>
   <textarea id="description" rows="5" required maxlength="1200" placeholder="Например: аккуратно убрать объект, не меняя фон..."></textarea>
   <div class="field-meta"><span>Опишите желаемый результат</span><span id="char-count">0/1200</span></div>
-  <label for="deadline">Желаемый срок</label><select id="deadline" required><option>Без спешки</option><option>Сегодня</option><option>Завтра</option><option>В течение недели</option><option value="custom">Свой срок</option></select>
-  <input id="custom-deadline" maxlength="160" placeholder="Укажите срок" hidden>
-  <div class="attach"><div class="attach-icon">＋</div><div><b>Документы, фото и PSD</b><p>После перехода в Telegram прикрепите до 10 файлов прямо в чат. Так сохранится исходное качество.</p></div></div>
-  <label class="consent"><input type="checkbox" id="consent" required><span>Согласен передать описание заявки и вложения мастеру для оценки.</span></label>
-  <button class="primary full" type="submit">Продолжить в Telegram <span>↗</span></button>
-  <p class="form-note">Оплата не требуется при отправке заявки.</p>
+  <div class="attach"><div class="attach-icon">＋</div><div><b>Документы, фото и PSD</b><p>Описание сразу получит мастер. Фото и документы можно дослать в чат бота в течение 30 минут.</p></div></div>
+  <button class="primary full" type="submit">Отправить мастеру <span>↗</span></button>
+  <p class="form-note">Отправляя заявку, вы передаёте мастеру описание и вложения для оценки.</p>
   <div id="form-status" role="status" hidden></div>
  </form>
 </section>
@@ -109,7 +106,7 @@
  <button class="primary full" id="preview-order">Заказать похожую работу ↗</button>
 </dialog>
 <dialog id="handoff">
- <h2>Продолжить в Telegram</h2><p>Скопируйте заявку, откройте бота и вставьте её в чат. Затем бот предложит прикрепить файлы.</p>
+ <h2>Продолжить в Telegram</h2><p>Скопируйте заявку, откройте бота и вставьте её в чат. Бот сразу передаст её мастеру. Фото можно отправить следом.</p>
  <textarea readonly id="handoff-text" rows="5" aria-label="Код заявки"></textarea>
  <button class="secondary full" id="copy-order">Скопировать заявку</button>
  <a href="https://t.me/PhotoshopUslugi_bot?start=mini" target="_blank" rel="noopener" class="primary full">Открыть бота ↗</a>

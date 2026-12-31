@@ -21,6 +21,7 @@ for(const service of services){
  const meta=document.createElement("small");meta.textContent=service.detail;content.append(title,document.createElement("br"),meta);button.append(icon,content);
  button.addEventListener("click",()=>{select.value=service.id;nav("order")});$("service-list").append(button);
 }
+select.value="other";
 const screens=["home","portfolio","order","contact"];
 function nav(name,updateHash=true){if(!screens.includes(name))name="home";
  for(const id of screens)$(id).hidden=id!==name;
@@ -42,7 +43,6 @@ $("contact-telegram").addEventListener("click",event=>{
 document.querySelectorAll("[data-compare]").forEach(compare=>{const range=compare.querySelector("input");const change=()=>compare.style.setProperty("--split",range.value+"%");range.addEventListener("input",change);change()});
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{const filter=button.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));document.querySelectorAll("[data-category]").forEach(el=>el.hidden=filter!=="all" && el.dataset.category!==filter)}));
 $("description").addEventListener("input",()=>{$("char-count").textContent=$("description").value.length+"/1200"});
-$("deadline").addEventListener("change",()=>{const custom=$("deadline").value==="custom";$("custom-deadline").hidden=!custom;$("custom-deadline").required=custom});
 const handoff=$("handoff");
 const preview=$("preview");
 for(const card of document.querySelectorAll(".work:not(.wide)")){
@@ -67,8 +67,8 @@ $("preview-order").addEventListener("click",()=>{
 function offerCopy(payload){$("handoff-text").value="PS_ORDER:"+JSON.stringify(payload);$("copy-status").textContent="";handoff.showModal()}
 $("order-form").addEventListener("submit",event=>{
  event.preventDefault();
- const payload={v:1,kind:select.value,desc:$("description").value.trim(),deadline:($("deadline").value==="custom"?$("custom-deadline").value:$("deadline").value).trim()};
- if(!payload.desc||!payload.deadline){$("form-status").hidden=false;$("form-status").textContent="Заполните описание и срок.";return}
+ const payload={v:1,kind:select.value,desc:$("description").value.trim()};
+ if(!payload.desc){$("form-status").hidden=false;$("form-status").textContent="Опишите задачу.";return}
  const json=JSON.stringify(payload);
  if(new TextEncoder().encode(json).length>4096){$("form-status").hidden=false;$("form-status").textContent="Сократите описание заявки.";return}
  if(telegram && typeof tg.sendData==="function" && !tg.initData){try{tg.sendData(json);return}catch(error){console.warn("Direct handoff unavailable")}}
