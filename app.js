@@ -29,6 +29,15 @@ function nav(name,updateHash=true){if(!screens.includes(name))name="home";
 }
 document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();nav(b.dataset.nav)}));
 window.addEventListener("hashchange",()=>nav(location.hash.slice(1),false));nav(location.hash.slice(1),false);
+$("contact-telegram").addEventListener("click",event=>{
+ if(!telegram || typeof tg.openTelegramLink!=="function")return;
+ try{
+  tg.openTelegramLink(event.currentTarget.href);
+  event.preventDefault();
+ }catch(error){
+  // Let the browser follow the link if Telegram cannot handle it.
+ }
+});
 document.querySelectorAll("[data-compare]").forEach(compare=>{const range=compare.querySelector("input");const change=()=>compare.style.setProperty("--split",range.value+"%");range.addEventListener("input",change);change()});
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{const filter=button.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));document.querySelectorAll("[data-category]").forEach(el=>el.hidden=filter!=="all" && el.dataset.category!==filter)}));
 $("description").addEventListener("input",()=>{$("char-count").textContent=$("description").value.length+"/1200"});

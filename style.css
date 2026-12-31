@@ -8,6 +8,7 @@ button{cursor:pointer;color:inherit}
 a{text-decoration:none;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
+.contact-card a{text-align:center;overflow-wrap:anywhere}
 .app{width:min(100%,850px);min-height:100dvh;margin:0 auto;background:var(--bg);position:relative}
 .header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:rgba(16,18,25,.95);border-bottom:1px solid #252b37;backdrop-filter:blur(16px)}
 .brand{display:flex;align-items:center;gap:12px}
