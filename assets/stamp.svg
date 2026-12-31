@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="Arial, sans-serif">
+ <rect width="720" height="480" fill="#263951"/>
+ <g id="poster">
+  <rect x="30" y="78" width="300" height="372" rx="8" fill="#fff3db"/>
+  <text x="54" y="125" fill="#245866" font-size="18" letter-spacing="3">ВЫСТАВКА</text>
+  <text x="50" y="194" font-size="70" font-family="Georgia, serif" fill="#123d49">Море</text>
+  <circle cx="221" cy="292" r="67" fill="#ffb553"/>
+  <path d="M30 304Q105 259 180 304T330 304V442Q330 450 322 450H38Q30 450 30 442Z" fill="#5ac4ba"/>
+  <path d="M30 353Q105 398 180 353T330 353V442Q330 450 322 450H38Q30 450 30 442Z" fill="#125966"/>
+ </g>
+ <use href="#poster" x="360"/>
+ <g transform="translate(134 279) rotate(-17)" fill="#b62337" stroke="#b62337" text-anchor="middle" opacity=".92">
+  <circle r="77" fill="none" stroke-width="8"/><circle r="65" fill="none" stroke-width="3"/>
+  <path d="M-65 -27H65M-65 27H65" stroke-width="4"/>
+  <text y="13" font-size="37" font-weight="bold">ДЕМО</text>
+ </g>
+ <g fill="white" text-anchor="middle" font-size="34" font-weight="bold">
+  <text x="180" y="52">До</text><text x="540" y="52">После</text>
+ </g>
+</svg>

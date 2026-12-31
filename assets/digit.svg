@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="Arial, sans-serif">
+ <rect width="720" height="480" fill="#384373"/>
+ <g id="draft">
+  <rect x="30" y="78" width="300" height="372" rx="8" fill="#f9fbff"/>
+  <text x="58" y="128" fill="#5663aa" font-size="18" letter-spacing="3">ЧЕРНОВИК</text>
+  <text x="53" y="224" fill="#172953" font-size="76" font-weight="bold" textLength="182" lengthAdjust="spacingAndGlyphs">План</text>
+  <path d="M59 260H301" stroke="#a9b8de" stroke-width="3"/>
+  <path d="M98 301H271M98 348H298M98 395H230" stroke="#abbad9" stroke-width="12" stroke-linecap="round"/>
+  <path d="M58 292h18v18H58zM58 339h18v18H58zM58 386h18v18H58z" fill="none" stroke="#6478c9" stroke-width="4"/>
+ </g>
+ <use href="#draft" x="360"/>
+ <rect x="238" y="151" width="53" height="88" rx="7" fill="#ffddd8"/>
+ <text x="243" y="224" font-weight="bold" font-size="76" fill="#bd3026">7</text>
+ <g fill="white" text-anchor="middle" font-size="34" font-weight="bold">
+  <text x="180" y="52">До</text><text x="540" y="52">После</text>
+ </g>
+</svg>

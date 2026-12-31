@@ -58,8 +58,8 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 .whale{background-position:right top}
 .shoe{background-position:left bottom}
 .scent{background-position:right bottom}
-.menu-sample{background-image:url("assets/menu.svg");background-size:cover}
-.report-sample{background-image:url("assets/report.svg");background-size:cover}
+.stamp-sample{background-image:url("assets/stamp.svg");background-size:cover}
+.digit-sample{background-image:url("assets/digit.svg");background-size:cover}
 .open-work{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:zoom-in;border-radius:inherit}
 .open-work:hover,.open-work:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 #preview{width:min(94vw,812px);padding:16px}
